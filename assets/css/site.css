@@ -394,6 +394,8 @@ a.store.is-live:hover { background: var(--n6); }
 .press-desc p { font-size: 18px; }
 .dl-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 .dl-shots { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.dl-phone { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 12px; }
+.dl-phone .dl-thumb { aspect-ratio: 1320 / 2868; }
 .dl-item { margin: 0; }
 .dl-thumb { display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; background: var(--ink); border: var(--u) solid var(--ink); clip-path: var(--notch); }
 .dl-thumb img { width: 100%; height: 100%; object-fit: contain; }

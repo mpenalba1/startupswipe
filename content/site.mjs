@@ -7,8 +7,9 @@ export const config = {
   siteUrl: 'https://startupswipegame.com/',
   // Store pages. Leave them null until the page is live: the button then says «Coming soon» and links nowhere.
   stores: {
-    appstore: null,
-    googleplay: null,
+    // Live since the phone launch (December 2026).
+    appstore: 'https://apps.apple.com/app/id6826651523',
+    googleplay: 'https://play.google.com/store/apps/details?id=com.startupswipe.game',
     steam: null,
     // itch.io is live before Steam: people follow it there to hear when the demo comes out.
     itch: 'https://mpenalba.itch.io/startupswipe?utm_source=site',
@@ -62,6 +63,10 @@ export const gifs = {
   stealth: { file: 'b-stealth-minigame.gif', w: 616, h: 540, en: 'A minigame: slip between the guards’ cones of sight and hide in the crate.', es: 'Un minijuego: pasa entre los conos de vista de los guardias y escóndete en la caja.' },
   building: { file: 'a-building-grows.gif', w: 616, h: 540, en: 'One run sped up, from the garage to a tower full of people.', es: 'Una partida acelerada, del garaje a una torre llena de gente.' },
 };
+
+// The App Store screenshots (assets/shots-phone/<lang>/, 1320×2868), in store order, for the press kit. Italian goes
+// in the ZIP only: the site is in English and Spanish.
+export const phoneShots = ['01_tower_city', '02_tower', '03_tower_street', '04_demo_day', '05_desk_puzzle', '06_after_office', '07_stealth', '08_vault'];
 
 // Order of the gallery at the bottom of the home page.
 // The ones the text already shows come last.
@@ -143,21 +148,27 @@ export const t = {
       factsTitle: 'Facts',
       facts: [
         ['Developer', 'Maurizzio Peñalba'],
-        ['Platforms', 'iPhone, Android, Windows and macOS (Steam)'],
-        ['Release', 'Coming soon'],
-        ['Price', 'Chapter I is free on iPhone and Android, and the Full Game is one in-app purchase. On Steam, the whole game is one purchase.'],
+        ['Genre', 'Management game with a story, in pixel art'],
+        ['Platforms', 'iPhone and Android. Windows and macOS on Steam, coming soon'],
+        ['Release', 'iPhone and Android: December 2026'],
+        ['Price', 'Chapter I is free, start to finish. Chapters II to V are one in-app purchase, the Full Game (US$6.99). You pay once. No ads, no subscription.'],
+        ['Length', 'Five chapters and twelve endings'],
         ['Languages', 'English, Spanish and Italian'],
+        ['Review copies', 'Write to us and we’ll send you a code for the Full Game, on iPhone or Android.'],
       ],
       aboutTitle: 'Description',
       artTitle: 'Logo and art',
       shotsTitle: 'Screenshots',
       shotsNote: 'In English and in Spanish, 1920×1080, PNG.',
+      phoneTitle: 'Phone screenshots',
+      phoneNote: 'The App Store ones, 1320×2868, PNG. The ZIP also has them in Italian.',
       zip: 'Download everything (ZIP)',
       contactTitle: 'Contact',
-      contactText: 'For interviews or anything else, write to',
+      contactText: 'For a review code, interviews or anything else, write to',
       files: [
         ['startupswipe-logo.png', 'Logo, transparent background', '1280×147'],
         ['startupswipe-icon.png', 'App icon', '184×184'],
+        ['startupswipe-app-icon-1024.png', 'App icon, the stores’ size', '1024×1024'],
         ['key-art-tower.png', 'Key art, the tower at dusk', '1232×706'],
         ['key-art-header.png', 'Key art, header', '920×430'],
         ['key-art-vertical.png', 'Key art, vertical', '748×896'],
@@ -238,21 +249,27 @@ export const t = {
       factsTitle: 'Datos',
       facts: [
         ['Desarrollo', 'Maurizzio Peñalba'],
-        ['Plataformas', 'iPhone, Android, Windows y macOS (Steam)'],
-        ['Lanzamiento', 'Próximamente'],
-        ['Precio', 'El capítulo I es gratis en iPhone y Android, y el Juego completo es una sola compra dentro del juego. En Steam, el juego completo es una sola compra.'],
+        ['Género', 'Juego de gestión con historia, en pixel art'],
+        ['Plataformas', 'iPhone y Android. Windows y macOS en Steam, próximamente'],
+        ['Lanzamiento', 'iPhone y Android: diciembre de 2026'],
+        ['Precio', 'El capítulo I es gratis, completo. Los capítulos II a V son una sola compra dentro del juego, el Juego completo (US$6.99). Se paga una vez. Sin anuncios y sin suscripción.'],
+        ['Duración', 'Cinco capítulos y doce finales'],
         ['Idiomas', 'Español, inglés e italiano'],
+        ['Copias para reseñas', 'Escríbenos y te mandamos un código del Juego completo, para iPhone o Android.'],
       ],
       aboutTitle: 'Descripción',
       artTitle: 'Logo y arte',
       shotsTitle: 'Capturas',
       shotsNote: 'En inglés y en español, 1920×1080, PNG.',
+      phoneTitle: 'Capturas del teléfono',
+      phoneNote: 'Las de la App Store, 1320×2868, PNG. El ZIP también las trae en italiano.',
       zip: 'Descargar todo (ZIP)',
       contactTitle: 'Contacto',
-      contactText: 'Para entrevistas o cualquier otra cosa, escribe a',
+      contactText: 'Para pedir un código, una entrevista o cualquier otra cosa, escribe a',
       files: [
         ['startupswipe-logo.png', 'Logo, fondo transparente', '1280×147'],
         ['startupswipe-icon.png', 'Ícono de la app', '184×184'],
+        ['startupswipe-app-icon-1024.png', 'Ícono de la app, tamaño de tienda', '1024×1024'],
         ['key-art-tower.png', 'Arte principal, la torre al atardecer', '1232×706'],
         ['key-art-header.png', 'Arte de cabecera', '920×430'],
         ['key-art-vertical.png', 'Arte vertical', '748×896'],

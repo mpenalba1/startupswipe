@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { config, routes, shots, gifs, gallery, t } from '../content/site.mjs';
+import { config, routes, shots, gifs, gallery, phoneShots, t } from '../content/site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PREVIEW = process.argv.includes('--preview');
@@ -467,6 +467,7 @@ function press(lang) {
   <h1 class="page-title">${esc(T.pressTitle)}</h1>
   <p class="lead">${esc(P.intro)}</p>
   <p><a class="btn btn-cta" href="${c.r('press/files/startupswipe-press-kit.zip')}" download>${esc(P.zip)}</a></p>
+  ${stores(c, ['appstore', 'googleplay'])}
 
   <section aria-labelledby="facts-h">
     <h2 id="facts-h" class="section-title">${esc(P.factsTitle)}</h2>
@@ -500,6 +501,14 @@ ${P.files.map(([f, label, size]) => `      <li class="dl-item">
     <p>${esc(P.shotsNote)}</p>
     <ul class="dl-grid dl-shots">
 ${gallery.map((k) => `      <li class="dl-item"><a class="dl-thumb" href="${c.a(`shots/${lang}/${shots[k].file}`)}" download>${shotImg(c, k)}</a></li>`).join('\n')}
+    </ul>
+  </section>
+
+  <section aria-labelledby="phone-h">
+    <h2 id="phone-h" class="section-title">${esc(P.phoneTitle)}</h2>
+    <p>${esc(P.phoneNote)}</p>
+    <ul class="dl-grid dl-phone">
+${phoneShots.map((f) => `      <li class="dl-item"><a class="dl-thumb" href="${c.a(`shots-phone/${lang}/${f}.png`)}" download><img src="${c.a(`shots-phone/${lang}/${f}.png`)}" alt="" loading="lazy" decoding="async" width="1320" height="2868"></a></li>`).join('\n')}
     </ul>
   </section>
 
@@ -604,6 +613,9 @@ function pressZip() {
   for (const [lang, folder] of [['en', 'english'], ['es', 'spanish']]) {
     for (const k of gallery) add(`assets/shots/${lang}/${shots[k].file}`, `screenshots-${folder}/${shots[k].file}`);
     for (const g of Object.values(gifs)) add(`assets/gifs/${lang}/${g.file}`, `gifs-${folder}/${g.file}`);
+  }
+  for (const [lang, folder] of [['en', 'english'], ['es', 'spanish'], ['it', 'italian']]) {
+    for (const f of phoneShots) add(`assets/shots-phone/${lang}/${f}.png`, `screenshots-phone-${folder}/${f}.png`);
   }
   const fact = (lang) => [t[lang].description, '', ...t[lang].press.facts.map(([k, v]) => `${k}: ${v}`), `${t[lang].press.contactTitle}: ${config.contact}`, '', config.siteUrl + routes.home[lang]].join('\n');
   entries.push({ name: 'startupswipe-press-kit/README.txt', data: Buffer.from(`StartupSwipe\n\n${fact('en')}\n\n---\n\n${fact('es')}\n`) });
