@@ -2,14 +2,16 @@
 // The copy comes from the approved store texts (StartUpSwipeReload/marketing/steam/textos and
 // marketing/appstore/textos.md). Change it there first, then here. Run `node tools/build.mjs` after any edit.
 
+// The phone stores open on January 13, 2027: turn this on that day and build. Until then their buttons say «Coming soon».
+const PHONES_OPEN = false;
+
 export const config = {
   // The public address of the site, with a trailing slash. Change it if the site moves to its own domain.
   siteUrl: 'https://startupswipegame.com/',
   // Store pages. Leave them null until the page is live: the button then says «Coming soon» and links nowhere.
   stores: {
-    // Live since the phone launch (January 13, 2027).
-    appstore: 'https://apps.apple.com/app/id6826651523',
-    googleplay: 'https://play.google.com/store/apps/details?id=com.startupswipe.game',
+    appstore: PHONES_OPEN ? 'https://apps.apple.com/app/id6826651523' : null,
+    googleplay: PHONES_OPEN ? 'https://play.google.com/store/apps/details?id=com.startupswipe.game' : null,
     steam: null,
     // itch.io is live before Steam: people follow it there to hear when the demo comes out.
     itch: 'https://mpenalba.itch.io/startupswipe?utm_source=site',
@@ -64,9 +66,38 @@ export const gifs = {
   building: { file: 'a-building-grows.gif', w: 616, h: 540, en: 'One run sped up, from the garage to a tower full of people.', es: 'Una partida acelerada, del garaje a una torre llena de gente.' },
 };
 
-// The App Store screenshots (assets/shots-phone/<lang>/, 1320×2868), in store order, for the press kit. Italian goes
-// in the ZIP only: the site is in English and Spanish.
+// The App Store screenshots (assets/shots-phone/<lang>/, 1320×2868), in store order, for the press kit's ZIP.
 export const phoneShots = ['01_tower_city', '02_tower', '03_tower_street', '04_demo_day', '05_desk_puzzle', '06_after_office', '07_stealth', '08_vault'];
+
+// The press kit's phone screenshots (assets/shots-kit/<lang>/, 1320×2868, straight from the game), by section, with the
+// caption under each. The store's own (assets/shots-phone/, with a phrase on them) go in the ZIP only, and so does Italian.
+export const kitShots = {
+  games: [
+    { file: '01_bullet_hell', en: 'There’s a box for every little lie. Now someone is reading them.', es: 'Hay una caja por cada mentirita. Ahora alguien las está leyendo.' },
+    { file: '02_tower_climb', en: 'The board is waiting at the top, and someone keeps rolling chairs down.', es: 'La junta espera arriba, y alguien no para de tirar sillas.' },
+    { file: '03_press', en: 'Everyone wants a quote. Not every microphone deserves one.', es: 'Todos quieren una declaración. No todos los micrófonos la merecen.' },
+    { file: '04_stealth', en: 'The guard looks away for a second. That’s all you get.', es: 'El guardia mira a otro lado un segundo. Es todo lo que tienes.' },
+    { file: '05_bug_swarm', en: 'You launched anyway. Here come the bugs.', es: 'Lanzaste de todos modos. Ahí vienen los bugs.' },
+    { file: '06_ad_street', en: 'You can see what people are thinking about. You can also buy it.', es: 'Puedes ver en qué piensa la gente. También puedes comprarlo.' },
+    { file: '07_desk_puzzle', en: 'The code won’t write itself. Get one wrong and it’s a bug.', es: 'El código no se escribe solo. Si te equivocas, es un bug.' },
+    { file: '08_demo_day', en: 'How many paying customers? Zero. Or thousands, if you’d rather.', es: '¿Cuántos clientes pagan? Cero. O miles, si prefieres.' },
+  ],
+  people: [
+    { file: '09_date', en: 'Get along too well with someone at work and it may end in a date. HR will want to know.', es: 'Si te llevas demasiado bien con alguien del trabajo, puede terminar en una cita. Recursos humanos va a querer saberlo.' },
+    { file: '10_date_answer', en: 'The singing is awful. Now you have to say something.', es: 'Canta horrible. Ahora te toca decir algo.' },
+    { file: '11_after_office', en: 'After work, the whole team is at the café. Who do you sit with?', es: 'Después del trabajo, todo el equipo está en el café. ¿Con quién te sientas?' },
+  ],
+  company: [
+    { file: '12_tower', en: 'It started in a garage. Each new floor brought people, and their problems.', es: 'Empezó en un garaje. Cada piso nuevo trajo gente, y sus problemas.' },
+    { file: '13_garage', en: 'Twenty-four thousand dollars. For a garage, it’s a fortune.', es: 'Veinticuatro mil dólares. Para un garaje, es una fortuna.' },
+    { file: '14_board', en: 'The board asks for a number. You can give them the real one, or a nicer one.', es: 'La junta pide un número. Puedes darles el real, o uno más bonito.' },
+    { file: '15_vault', en: 'What you dress up doesn’t go away. It piles up down here.', es: 'Lo que adornas no desaparece. Se va acumulando aquí abajo.' },
+  ],
+};
+export const kitVideos = [
+  { file: 'startupswipe-trailer.mp4', poster: 'poster-trailer.jpg', en: ['Trailer', '48 s'], es: ['Tráiler, en inglés', '48 s'] },
+  { file: 'startupswipe-gameplay.mp4', poster: 'poster-gameplay.jpg', en: ['Gameplay, no voice', '25 s'], es: ['El juego, sin voz', '25 s'] },
+];
 
 // Order of the gallery at the bottom of the home page.
 // The ones the text already shows come last.
@@ -149,7 +180,7 @@ export const t = {
       facts: [
         ['Developer', 'Maurizzio Peñalba'],
         ['Genre', 'Management game with a story, in pixel art'],
-        ['Platforms', 'iPhone and Android. Windows and macOS on Steam, coming soon'],
+        ['Platforms', 'iPhone and Android'],
         ['Release', 'iPhone and Android: January 13, 2027'],
         ['Price', 'Chapter I is free, start to finish. Chapters II to V are one in-app purchase, the Full Game: US$4.99 until January 20, 2027, then US$6.99. You pay once. No ads, no subscription.'],
         ['Length', 'Five chapters and twelve endings'],
@@ -158,10 +189,11 @@ export const t = {
       ],
       aboutTitle: 'Description',
       artTitle: 'Logo and art',
-      shotsTitle: 'Screenshots',
-      shotsNote: 'In English and in Spanish, 1920×1080, PNG.',
-      phoneTitle: 'Phone screenshots',
-      phoneNote: 'The App Store ones, 1320×2868, PNG. The ZIP also has them in Italian.',
+      videosTitle: 'Videos',
+      gamesTitle: 'Minigames',
+      peopleTitle: 'Relationships',
+      companyTitle: 'The company',
+      shotsNote: 'Screenshots from the phone, 1320×2868, PNG. Tap one to download it. The ZIP has them all, in English and Spanish, and some in Italian.',
       zip: 'Download everything (ZIP)',
       contactTitle: 'Contact',
       contactText: 'For a review code, interviews or anything else, write to',
@@ -250,7 +282,7 @@ export const t = {
       facts: [
         ['Desarrollo', 'Maurizzio Peñalba'],
         ['Género', 'Juego de gestión con historia, en pixel art'],
-        ['Plataformas', 'iPhone y Android. Windows y macOS en Steam, próximamente'],
+        ['Plataformas', 'iPhone y Android'],
         ['Lanzamiento', 'iPhone y Android: 13 de enero de 2027'],
         ['Precio', 'El capítulo I es gratis, completo. Los capítulos II a V son una sola compra dentro del juego, el Juego completo: US$4.99 hasta el 20 de enero de 2027, y después US$6.99. Se paga una vez. Sin anuncios y sin suscripción.'],
         ['Duración', 'Cinco capítulos y doce finales'],
@@ -259,10 +291,11 @@ export const t = {
       ],
       aboutTitle: 'Descripción',
       artTitle: 'Logo y arte',
-      shotsTitle: 'Capturas',
-      shotsNote: 'En inglés y en español, 1920×1080, PNG.',
-      phoneTitle: 'Capturas del teléfono',
-      phoneNote: 'Las de la App Store, 1320×2868, PNG. El ZIP también las trae en italiano.',
+      videosTitle: 'Videos',
+      gamesTitle: 'Minijuegos',
+      peopleTitle: 'Relaciones',
+      companyTitle: 'La empresa',
+      shotsNote: 'Capturas del teléfono, 1320×2868, PNG. Toca una para descargarla. El ZIP las trae todas, en español y en inglés, y algunas en italiano.',
       zip: 'Descargar todo (ZIP)',
       contactTitle: 'Contacto',
       contactText: 'Para pedir un código, una entrevista o cualquier otra cosa, escribe a',

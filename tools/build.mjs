@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { config, routes, shots, gifs, gallery, phoneShots, t } from '../content/site.mjs';
+import { config, routes, shots, gifs, gallery, phoneShots, kitShots, kitVideos, t } from '../content/site.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PREVIEW = process.argv.includes('--preview');
@@ -469,6 +469,17 @@ function press(lang) {
   <p><a class="btn btn-cta" href="${c.r('press/files/startupswipe-press-kit.zip')}" download>${esc(P.zip)}</a></p>
   ${stores(c, ['appstore', 'googleplay'])}
 
+  <section aria-labelledby="videos-h">
+    <h2 id="videos-h" class="section-title">${esc(P.videosTitle)}</h2>
+    <ul class="kit-videos">
+${kitVideos.map((v) => `      <li>
+        <video class="kit-video" src="${c.r('press/files/' + v.file)}" poster="${c.a('video/' + v.poster)}" width="1080" height="1920" controls playsinline preload="none" aria-label="${esc(v[lang][0])}"></video>
+        <p class="dl-label">${esc(v[lang][0])}</p>
+        <p class="dl-meta"><a href="${c.r('press/files/' + v.file)}" download>${esc(P.download)}</a> <span>${v[lang][1]} · 1080×1920</span></p>
+      </li>`).join('\n')}
+    </ul>
+  </section>
+
   <section aria-labelledby="facts-h">
     <h2 id="facts-h" class="section-title">${esc(P.factsTitle)}</h2>
     <dl class="facts panel">
@@ -477,6 +488,14 @@ ${P.facts.map(([k, v]) => `      <div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>
     </dl>
   </section>
 
+${[['games', P.gamesTitle], ['people', P.peopleTitle], ['company', P.companyTitle]].map(([key, title], n) => `  <section aria-labelledby="${key}-h">
+    <h2 id="${key}-h" class="section-title">${esc(title)}</h2>${n ? '' : `
+    <p>${esc(P.shotsNote)}</p>`}
+    <ul class="dl-grid dl-phone">
+${kitShots[key].map((s) => `      <li class="dl-item"><a class="dl-thumb" href="${c.a(`shots-kit/${lang}/${s.file}.png`)}" download="startupswipe_${s.file}_${lang}.png" aria-label="${esc(P.download)}: ${esc(s[lang])}"><img src="${c.a(`shots-kit/${lang}/${s.file}.png`)}" alt="" loading="lazy" decoding="async" width="1320" height="2868"></a><p class="dl-label">${esc(s[lang])}</p></li>`).join('\n')}
+    </ul>
+  </section>
+`).join('\n')}
   <section aria-labelledby="desc-h" class="press-desc">
     <h2 id="desc-h" class="section-title">${esc(P.aboutTitle)}</h2>
     <p class="lead">${esc(T.description)}</p>
@@ -493,22 +512,6 @@ ${P.files.map(([f, label, size]) => `      <li class="dl-item">
         <p class="dl-label">${esc(label)}</p>
         <p class="dl-meta"><a href="${c.r('press/files/' + f)}" download>${esc(P.download)}</a> <span>${size}</span></p>
       </li>`).join('\n')}
-    </ul>
-  </section>
-
-  <section aria-labelledby="shots-h">
-    <h2 id="shots-h" class="section-title">${esc(P.shotsTitle)}</h2>
-    <p>${esc(P.shotsNote)}</p>
-    <ul class="dl-grid dl-shots">
-${gallery.map((k) => `      <li class="dl-item"><a class="dl-thumb" href="${c.a(`shots/${lang}/${shots[k].file}`)}" download>${shotImg(c, k)}</a></li>`).join('\n')}
-    </ul>
-  </section>
-
-  <section aria-labelledby="phone-h">
-    <h2 id="phone-h" class="section-title">${esc(P.phoneTitle)}</h2>
-    <p>${esc(P.phoneNote)}</p>
-    <ul class="dl-grid dl-phone">
-${phoneShots.map((f) => `      <li class="dl-item"><a class="dl-thumb" href="${c.a(`shots-phone/${lang}/${f}.png`)}" download><img src="${c.a(`shots-phone/${lang}/${f}.png`)}" alt="" loading="lazy" decoding="async" width="1320" height="2868"></a></li>`).join('\n')}
     </ul>
   </section>
 
@@ -610,12 +613,10 @@ function pressZip() {
   const entries = [];
   const add = (src, name) => entries.push({ name: `startupswipe-press-kit/${name}`, data: fs.readFileSync(path.join(ROOT, src)) });
   for (const [f] of t.en.press.files) add(`press/files/${f}`, f);
-  for (const [lang, folder] of [['en', 'english'], ['es', 'spanish']]) {
-    for (const k of gallery) add(`assets/shots/${lang}/${shots[k].file}`, `screenshots-${folder}/${shots[k].file}`);
-    for (const g of Object.values(gifs)) add(`assets/gifs/${lang}/${g.file}`, `gifs-${folder}/${g.file}`);
-  }
+  for (const v of kitVideos) add(`press/files/${v.file}`, `videos/${v.file}`);
   for (const [lang, folder] of [['en', 'english'], ['es', 'spanish'], ['it', 'italian']]) {
-    for (const f of phoneShots) add(`assets/shots-phone/${lang}/${f}.png`, `screenshots-phone-${folder}/${f}.png`);
+    for (const s of Object.values(kitShots).flat()) if (fs.existsSync(path.join(ROOT, `assets/shots-kit/${lang}/${s.file}.png`))) add(`assets/shots-kit/${lang}/${s.file}.png`, `screenshots-${folder}/${s.file}.png`);
+    for (const f of phoneShots) add(`assets/shots-phone/${lang}/${f}.png`, `store-screenshots-${folder}/${f}.png`);
   }
   const fact = (lang) => [t[lang].description, '', ...t[lang].press.facts.map(([k, v]) => `${k}: ${v}`), `${t[lang].press.contactTitle}: ${config.contact}`, '', config.siteUrl + routes.home[lang]].join('\n');
   entries.push({ name: 'startupswipe-press-kit/README.txt', data: Buffer.from(`StartupSwipe\n\n${fact('en')}\n\n---\n\n${fact('es')}\n`) });
