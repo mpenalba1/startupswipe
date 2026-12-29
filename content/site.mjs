@@ -7,7 +7,7 @@ export const config = {
   siteUrl: 'https://startupswipegame.com/',
   // Store pages. Leave them null until the page is live: the button then says «Coming soon» and links nowhere.
   stores: {
-    // Live since the phone launch (December 2026).
+    // Live since the phone launch (January 13, 2027).
     appstore: 'https://apps.apple.com/app/id6826651523',
     googleplay: 'https://play.google.com/store/apps/details?id=com.startupswipe.game',
     steam: null,
@@ -150,7 +150,7 @@ export const t = {
         ['Developer', 'Maurizzio Peñalba'],
         ['Genre', 'Management game with a story, in pixel art'],
         ['Platforms', 'iPhone and Android. Windows and macOS on Steam, coming soon'],
-        ['Release', 'iPhone and Android: December 2026'],
+        ['Release', 'iPhone and Android: January 13, 2027'],
         ['Price', 'Chapter I is free, start to finish. Chapters II to V are one in-app purchase, the Full Game (US$6.99). You pay once. No ads, no subscription.'],
         ['Length', 'Five chapters and twelve endings'],
         ['Languages', 'English, Spanish and Italian'],
@@ -251,7 +251,7 @@ export const t = {
         ['Desarrollo', 'Maurizzio Peñalba'],
         ['Género', 'Juego de gestión con historia, en pixel art'],
         ['Plataformas', 'iPhone y Android. Windows y macOS en Steam, próximamente'],
-        ['Lanzamiento', 'iPhone y Android: diciembre de 2026'],
+        ['Lanzamiento', 'iPhone y Android: 13 de enero de 2027'],
         ['Precio', 'El capítulo I es gratis, completo. Los capítulos II a V son una sola compra dentro del juego, el Juego completo (US$6.99). Se paga una vez. Sin anuncios y sin suscripción.'],
         ['Duración', 'Cinco capítulos y doce finales'],
         ['Idiomas', 'Español, inglés e italiano'],
